@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+
+<html lang="" xml:lang="" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>MATH113_UNIT2</title>
+<style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+      font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+    }
+    body {
+      margin: 0 auto;
+      max-width: 48em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    
+    h1, h2 {
+        line-height: 1.2;
+        padding: 4px;
+        
+    }
+
+
+    h2 {
+        border-bottom-width: 1px;
+        border-bottom-style: solid;
+    }
+
+    h1 {
+        border-left: 8px solid #123e77;
+        padding: 5px;
+	    padding-bottom: 0.3em;
+        padding-left: 0.5em;
+        background-color:#4271ae;
+        color: white;	
+        text-shadow: 1px 1px 2px #759BC6;
+    }
+
+    
+    h1, h2, h3 {
+      /* font-family: "Times New Roman", Times, serif; */
+      font-weight: normal;
+      font-weight: bold;
+    }
+    
+    h2, h3 {
+      color:#4271ae;
+      /* text-shadow: 1px 1px 5px #A4B4C4; */
+    }
+    
+    h3 {
+      padding-top: 1em;
+      /* text-decoration: underline; */
+    }
+
+    
+
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+
+    blockquote {
+      /* margin: 1em 0 1em 1.7em; */
+      /* margin: 2.5em 6em 2.5em 4em; */
+      /* padding: .75em .5em .75em 1em; */
+      padding: .25em 0 0.25em 0;
+      border-left: 3px solid #4271ae;
+      color: black;
+      background-color: #d7dfea;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+      background: #e4e7eb;
+      line-height: 125%;
+      padding: 1px 4px 1px 4px;
+      /* margin: 0 1px 0 1px; */
+      border-radius: 3px;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+        background-color: #e4e7eb;
+        overflow: visible;
+        padding: 4px;
+        border-radius: 8px;
+        line-height: 150%;
+        /* padding: 0 0 0 0; */
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    /* header {
+      margin-bottom: 4em;
+      text-align: center;
+    } */
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+    .title-header {
+      background-color: transparent;  
+      color: black;
+      border-left: 0px;
+      border-bottom: 10px;
+      margin: 0 .5em 0 .5em;
+      text-align: center;
+    }</style>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+</head>
+<body>
+<h1 id="improper-integrals">Improper Integrals</h1>
+<p><span class="math display">\[\int_a^\infty f(x)dx =
+\lim_{b\rightarrow\infty}\int_a^b f(x)dx\]</span></p>
+<h2 id="type-i-vs-type-ii">Type I vs Type II</h2>
+<blockquote>
+<p>Type 1: Infinity is one of the bounds.<br/>
+Type 2: Vertical asymptote w/in the interval of the integral.</p>
+</blockquote>
+<p>e.g. <span class="math inline">\(\int_1^\infty \frac 1
+{x^2}dx\)</span> is type 1, while <span class="math inline">\(\int_0^1
+\frac 1 {x^2}dx\)</span> is type 2.</p>
+<h3 id="type-2">Type 2</h3>
+<p><span class="math display">\[\int_A^B f(x)dx\]</span> <span class="math display">\[=\int_A^V f(x)dx + \int_V^B f(x)dx\]</span> <span class="math display">\[=\lim_{b\rightarrow V}\int_A^b f(x)dx +
+\lim_{a\rightarrow V} \int_a^B f(x)dx\]</span> <span class="math display">\[\text{ where } f(x) \text { has vertical
+asymptote at } x = V \text{, which is on the interval } A \le x \le B
+\]</span></p>
+<h2 id="p-test">P-Test</h2>
+<h1 id="limits">Limits</h1>
+<h2 id="operations">Operations</h2>
+<p><span class="math display">\[\lim_{x\rightarrow \infty}[f(x) + g(x)]
+= \lim_{x\rightarrow \infty}f(x) + \lim_{x\rightarrow
+\infty}g(x)\]</span></p>
+<p><span class="math display">\[\lim_{x\rightarrow \infty}[f(x) - g(x)]
+= \lim_{x\rightarrow \infty}f(x) - \lim_{x\rightarrow
+\infty}g(x)\]</span></p>
+<p><span class="math display">\[\lim_{x\rightarrow \infty}[f(x) \times
+g(x)] = \lim_{x\rightarrow \infty}f(x) \times \lim_{x\rightarrow
+\infty}g(x)\]</span></p>
+<p><span class="math display">\[\lim_{x\rightarrow \infty}\frac
+{f(x)}{g(x)} = \frac{\lim_{x\rightarrow \infty} f(x)}{\lim_{x\rightarrow
+\infty} g(x)}\]</span></p>
+<h2 id="this-one-is-huge">This one is huge</h2>
+<p><span class="math display">\[\lim_{x\rightarrow \infty}f(g(x)) =
+f(\lim_{x\rightarrow \infty} g(x))\]</span></p>
+<h2 id="stuff-w-constants">Stuff w/ constants</h2>
+<p><span class="math display">\[\lim_{x\rightarrow \infty} c =
+c\]</span></p>
+<p><span class="math display">\[\lim_{x\rightarrow \infty} [c \times
+f(x)] = c \times \lim_{x\rightarrow \infty} f(x)\]</span></p>
+<h2 id="infinity-in-the-denominator">Infinity in the denominator</h2>
+<p><span class="math display">\[\frac c {\infty} \rightarrow
+0\]</span></p>
+<p><span class="math display">\[\therefore f(x) \rightarrow \infty
+\Rightarrow \lim_{x\rightarrow \infty} \frac c {f(x)} = 0\]</span></p>
+<h2 id="some-specific-stuff">Some specific stuff</h2>
+<p><span class="math display">\[\lim_{x\rightarrow \infty}\sqrt x =
+\infty\]</span> <span class="math display">\[\lim_{x\rightarrow \infty}
+e^{f(x)} = e^{\lim_{x\rightarrow \infty} f(x)}\]</span> <span class="math display">\[n^\infty \rightarrow \infty \text{ if } n \ne 0
+\wedge n \ne 1\]</span></p>
+<h2 id="limits-of-rational-functions">Limits of Rational Functions</h2>
+<p><span class="math inline">\(f(x) = \frac {P(x)}{Q(x)}\)</span> is a
+rational function if <span class="math inline">\(P(x)\)</span> and <span class="math inline">\(Q(x)\)</span> are both polynomials and <span class="math inline">\(Q(x) \ne 0\)</span>. In other words, a rational
+function is a function w/ polynomials in both the numerator the
+denominator. In other words, <strong>a rational function is a polynomial
+divided by a polynomial.</strong></p>
+<p>The limit of a rational function can be one of three things. To find
+the limit of a rational function, <strong>isolate the highest terms and
+then compare their powers</strong>:</p>
+<ul>
+<li><span class="math inline">\(f(x) = \frac {P(x)}{Q(x)}  \rightarrow
+\frac{ax^n}{bx^d}\)</span>
+<ul>
+<li><span class="math inline">\(n &lt; d \Rightarrow \lim =
+0\)</span></li>
+<li><span class="math inline">\(n = d \Rightarrow \lim = \frac a
+b\)</span></li>
+<li><span class="math inline">\(n &gt; d \Rightarrow \lim
+\text{diverges}\)</span></li>
+</ul></li>
+</ul>
+<!-- $$n < d \Rightarrow \lim_{x \rightarrow \infty} \frac{ax^n + \cdots}{bx^d + \cdots} = 0$$
+$$n = d \Rightarrow \lim_{x \rightarrow \infty} \frac{ax^n + \cdots}{bx^d + \cdots} = \frac a b$$
+$$n > d \Rightarrow \lim_{x \rightarrow \infty} \frac{ax^n + \cdots}{bx^d + \cdots} =  \infty \text{ or } -\infty$$ -->
+<h2 id="lhospitals-rule">L’Hospital’s Rule</h2>
+<blockquote>
+<p><span class="math display">\[\texttt{L'HOSPITAL'S
+RULE}\]</span> <span class="math display">\[\text{IF }
+\lim_{x\rightarrow\infty} \frac {f(x)}{g(x)} = \frac \infty \infty
+\text{ or } \frac 0 0\]</span> <span class="math display">\[\text{THEN }
+\lim_{x\rightarrow\infty} \frac {f(x)}{g(x)} = \lim_{x\rightarrow\infty}
+\frac{f'(x)}{g'(x)}\]</span></p>
+</blockquote>
+<p>(I think technically it’s <span class="math inline">\(\lim_{x\rightarrow c} \frac {f(x)}{g(x)}\)</span>,
+not just <span class="math inline">\(\lim_{x\rightarrow \infty}\)</span>
+… but I think we’ll always be working w/ limits to infinity in this
+class.)</p>
+<h3 id="indeterminate-forms">Indeterminate Forms</h3>
+<blockquote>
+<p>Whenever you find a limit and it comes out in an
+<strong>indetermiante form</strong>, use L’Hospital’s rule. (You have to
+get it into the form of <span class="math inline">\(\frac \infty
+\infty\)</span> or <span class="math inline">\(\frac 0 0\)</span> first
+tho.)</p>
+</blockquote>
+<p>List of indeterminate forms:</p>
+<ul>
+<li><span class="math inline">\(\frac \infty \infty\)</span></li>
+<li><span class="math inline">\(\frac 0 0\)</span></li>
+<li><span class="math inline">\(\infty - \infty\)</span>
+<ul>
+<li>Remember: <span class="math inline">\(\infty - \infty \ne
+0\)</span></li>
+</ul></li>
+<li><span class="math inline">\(0^\infty\)</span></li>
+<li><span class="math inline">\(1^\infty\)</span></li>
+<li><span class="math inline">\(\infty^0\)</span></li>
+<li><span class="math inline">\(0^0\)</span></li>
+<li><span class="math inline">\(\infty \times 0\)</span></li>
+</ul>
+<p>Remember that <strong>these are <em>forms</em>, not exact
+quantities</strong>. e.g. <span class="math inline">\(0^0\)</span>:
+exactly zero to the power of exactly zero is just one. But if <span class="math inline">\(f(x) \rightarrow 0\)</span> and <span class="math inline">\(g(x) \rightarrow 0\)</span> then the limit of
+<span class="math inline">\(f(x)^{g(x)}\)</span>, which is represented
+as <span class="math inline">\(0^0\)</span>, is indeterminate.
+(e.g. <span class="math inline">\(\lim (e^{-x})^x\)</span>)</p>
+<p>These are NOT indeterminates (but are commonly mistaken to be):</p>
+<ul>
+<li><span class="math inline">\(\infty^\infty = \infty\)</span></li>
+<li><span class="math inline">\(\infty \times \infty =
+\infty\)</span></li>
+</ul>
+<!-- - e.g. $1 ^ \infty$ does not literally mean the number one raised to infinity (anything raised to one is one), but rather some quantity approaching (but never reaching) one, raised to infinity. (e.g. $\lim (1+ \frac 1 x)^x$) -->
+<h3 id="indeterminate-forms-1">Indeterminate Forms</h3>
+<h1 id="series">Series</h1>
+<p><span class="math display">\[\textsf{Sequence: } a_n = a_1, a_2, a_3,
+a_4, \cdots \]</span> <span class="math display">\[\textsf{Partial sum:
+} S_N = \sum_{n=1}^{N}a_n\]</span> <span class="math display">\[\textsf{Series: } S_\infty = \sum_{n=1}^{\infty}
+a_n\]</span> <span class="math display">\[S_\infty =
+\lim_{N\rightarrow\infty}S_N=\lim_{N\rightarrow\infty}\sum_{n=1}^N
+a_n\]</span></p>
+<ul>
+<li>Partial sum: “Running total”</li>
+<li>Series: “Completed total”</li>
+</ul>
+<h2 id="tests">Tests</h2>
+<blockquote>
+<p><strong>When answering whether a series converges or diverges, you
+MUST cite the test by which you came to that conclusion.</strong>
+(“e.g. the series diverges by the integral test”)</p>
+</blockquote>
+<h3 id="divergence-test">Divergence Test</h3>
+<blockquote>
+<span class="math display">\[\texttt{DIVERGENCE TEST}\]</span> <span class="math display">\[\lim_{n\rightarrow\infty}a_n \ne 0 \Rightarrow
+\lim_{N\rightarrow\infty}S_N \text{ diverges}\]</span>
+<div style="text-align: center;">
+“A series never converges if its sequence doesn’t converge to zero.”
+</div>
+</blockquote>
+<p><strong>The converse is NOT true.</strong> IE <span class="math inline">\(\lim a_n = 0\)</span> does NOT mean <span class="math inline">\(\lim S_N\)</span> converges. (It still matters
+<em>how fast</em> <span class="math inline">\(a_n\)</span> approahces
+0.)</p>
+<p>The divergence test doesn’t tell that a series will converge, it
+<strong>tells you whether a series <em>can</em> converge</strong>.</p>
+<h3 id="geometric-series-test">Geometric Series Test</h3>
+<blockquote>
+<p><span class="math display">\[\texttt{GEOMETRIC SERIES TEST}\]</span>
+<span class="math display">\[S_N = \sum_{n=i}^N a \cdot r^n\]</span>
+<span class="math display">\[|r| \ge 1 \Rightarrow S_\infty \text{
+diverges}\]</span> $$|r| S_= </p>
+</blockquote>
+<p><strong>The geometric series test is the ONLY test that gives you the
+exact value of <span class="math inline">\(S_\infty\)</span> when it
+converges.</strong></p>
+<h3 id="p-test-1">P-Test</h3>
+<blockquote>
+<p><span class="math display">\[\texttt{P-TEST FOR SERIES}\]</span>
+<span class="math display">\[S_N = \sum_{n=i}^N \frac 1 {n^p}\]</span>
+<span class="math display">\[p &gt; 1 \Rightarrow S_\infty \text{
+conv}\]</span> <span class="math display">\[p \le 1 \Rightarrow S_\infty
+\text{ div}\]</span></p>
+</blockquote>
+<p>The p-test is derived from the p-test for improper integrals by way
+of the integral test (see below).</p>
+<h3 id="integral-test">Integral Test</h3>
+<p>The integral test just compares a series with its sister function
+(<span class="math inline">\(f(x)\)</span> where <span class="math inline">\(a_n = f(n)\)</span>).</p>
+<blockquote>
+<span class="math display">\[\texttt{INTEGRAL TEST}\]</span> <span class="math display">\[a_n = f(n)\]</span> <span class="math display">\[\int_1^\infty f(x)dx \text{ div} \Rightarrow
+\sum_{n=1}^\infty a_n \text{ div}\]</span> <span class="math display">\[\int_1^\infty f(x)dx \text{ conv} \Rightarrow
+\sum_{n=1}^\infty a_n \text{ conv}\]</span>
+<div style="text-align: center;">
+“A series matches the convergence/divergence behavior of its
+corresponding integral.”
+</div>
+</blockquote>
+<p><br/></p>
+<p>CONDITIONS FOR INTEGRAL TEST:</p>
+<ul>
+<li><span class="math inline">\(a_n = f(n)\)</span>
+<ul>
+<li>(<span class="math inline">\(a_n\)</span> and <span class="math inline">\(f(x)\)</span> have the same formula)</li>
+</ul></li>
+<li><span class="math inline">\(\lim_{x\rightarrow\infty}f'(x) &lt;
+0\)</span>
+<ul>
+<li><span class="math inline">\(f'(x)\)</span> is (eventually)
+always decreasing.</li>
+<li>(for the functions we’ll look at in class, <strong>this will always
+be true</strong>.)</li>
+</ul></li>
+</ul>
+<p>Note that it is only the convergence/divergence <em>behavior</em>
+that is equivalent between the series and the integral. <strong>They are
+not equal.</strong> They do not necessarily share the same value. While
+the series and the integral may both converge, that doesn’t mean they
+converge to the same point.</p>
+<p><span class="math display">\[\int_1^\infty f(x)dx \ne
+\sum_{n=1}^\infty a_n\]</span></p>
+<p><strong>The Integral Test says <em>whether</em> a series will
+converge based on its integral. It does NOT say <em>what value</em> a
+series will converge to.</strong></p>
+<h2 id="approximating-values-for-converging-series">Approximating Values
+for Converging Series</h2>
+<p><span class="math display">\[\sum_{n=1}^\infty a_n = a_1 + a_2 + a_3
++ \sum_{n=4}^\infty a_n\]</span> <span class="math display">\[= S_3 +
+\sum_{n=4}^\infty a_n\]</span> <span class="math display">\[=S_3 +
+R_3\]</span></p>
+<p><br/></p>
+<blockquote>
+<p><span class="math display">\[R_N = S_\infty - S_N\]</span> <span class="math display">\[R_N \le \int_N^\infty f(x)dx\]</span></p>
+</blockquote>
+<p><span class="math display">\[S_N \le S_\infty \le S_N + \int_N^\infty
+f(x)dx\]</span></p>
+<h2 id="telescoping-series">Telescoping Series</h2>
+<p>In a telescoping series, terms of the sequence cancel out. So you can
+“collapse” the sequence to its end terms, similar to how you can
+collapse a pirate telescope. (Hence the name, telescoping series.)</p>
+<blockquote>
+<p><strong>To find the limit of a telescoping series, find what the
+partial sum simplifies to, then take the limit of that.</strong> <span class="math display">\[S_\infty =
+\lim_{N\rightarrow\infty}S_N\]</span></p>
+</blockquote>
+<h3 id="when-to-look-for-telescoping-series">When to look for
+telescoping series</h3>
+<p>There is no formula or exact science to determing whether something
+is a telescoping series. <strong>You just have to calculate the first
+few terms and see if stuff starts cancelling</strong>. Lacey (my TA)
+recommend you <strong>calculate out to at least eight terms</strong>,
+iirc.</p>
+<blockquote>
+<p>You have to brute force calculate the terms in a series to see if
+it’s a telescoping series.</p>
+</blockquote>
+<p>Sometimes it’s hard to see if something is a telescoping series.
+Notice that the series in the example below could simplified to a single
+term (<span class="math inline">\(\frac 1 {n^2+n}\)</span>), but then
+it’s not clear that it’s a telescoping series. Generally, it’s harder to
+identify a telescoping series when the sequence is simplified. So
+<strong>you may have to decondense a sequence</strong> to be able to
+identify that its series is telescoping.</p>
+<p>With that said, there are two places you should really look out for
+telescoping series (at least for this class): Partial fractions and
+logarithms.</p>
+<blockquote>
+<p>Look out for telescoping series in these instances:</p>
+<ul>
+<li>Series with partial fractions.</li>
+<li>Series with logarithms.</li>
+</ul>
+</blockquote>
+<h3 id="simple-example">Simple example</h3>
+<p><span class="math display">\[\sum_{n=1}^{N} \bigg(\frac 1 n - \frac 1
+{n+1}\bigg)\]</span> <span class="math display">\[= \bigg(\frac 1 1 -
+\frac 1 {1+1}\bigg) + \bigg(\frac 1 2 - \frac 1 {2+1}\bigg) +
+\bigg(\frac 1 3 - \frac 1 {3+1} \bigg) + \cdots + \bigg(\frac 1 {N-1} -
+\frac 1 N \bigg) + \bigg(\frac 1 N - \frac 1 {N+1}\bigg)\]</span> <span class="math display">\[= \bigg(1 - \frac 1 2 \bigg) +\bigg(\frac 1 2 -
+\frac 1 3 \bigg) + \bigg(\frac 1 3 - \frac 1 4 \bigg) + \cdots +
+\bigg(\frac 1 {N-1} - \frac 1 N \bigg) + \bigg(\frac 1 N - \frac 1
+{N+1}\bigg)\]</span> <span class="math display">\[= 1 - \frac 1
+2  +\frac 1 2 - \frac 1 3  + \frac 1 3 - \frac 1 4  + \cdots + \frac 1
+{N-1} - \frac 1 N  + \frac 1 N - \frac 1 {N+1}\]</span> <span class="math display">\[=1-\frac 1 {N+1}\]</span> <span class="math display">\[\therefore \lim_{N\rightarrow\infty}\sum_{n=i}^N
+a_n = \lim_{N\rightarrow\infty} 1 - \frac 1 {N+1} = 1\]</span> <span class="math display">\[\therefore \sum_{n=i}^\infty a_n \text{ converges
+to }1\]</span></p>
+</body>
+</html>

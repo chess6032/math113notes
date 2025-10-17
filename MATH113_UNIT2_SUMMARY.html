@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+
+<html lang="" xml:lang="" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>MATH113_UNIT2_SUMMARY</title>
+<style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+      font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+    }
+    body {
+      margin: 0 auto;
+      max-width: 48em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    
+    h1, h2 {
+        line-height: 1.2;
+        padding: 4px;
+        
+    }
+
+
+    h2 {
+        border-bottom-width: 1px;
+        border-bottom-style: solid;
+    }
+
+    h1 {
+        border-left: 8px solid #123e77;
+        padding: 5px;
+	    padding-bottom: 0.3em;
+        padding-left: 0.5em;
+        background-color:#4271ae;
+        color: white;	
+        text-shadow: 1px 1px 2px #759BC6;
+    }
+
+    
+    h1, h2, h3 {
+      /* font-family: "Times New Roman", Times, serif; */
+      font-weight: normal;
+      font-weight: bold;
+    }
+    
+    h2, h3 {
+      color:#4271ae;
+      /* text-shadow: 1px 1px 5px #A4B4C4; */
+    }
+    
+    h3 {
+      padding-top: 1em;
+      /* text-decoration: underline; */
+    }
+
+    
+
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+
+    blockquote {
+      /* margin: 1em 0 1em 1.7em; */
+      /* margin: 2.5em 6em 2.5em 4em; */
+      /* padding: .75em .5em .75em 1em; */
+      padding: .25em 0 0.25em 0;
+      border-left: 3px solid #4271ae;
+      color: black;
+      background-color: #d7dfea;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+      background: #e4e7eb;
+      line-height: 125%;
+      padding: 1px 4px 1px 4px;
+      /* margin: 0 1px 0 1px; */
+      border-radius: 3px;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+        background-color: #e4e7eb;
+        overflow: visible;
+        padding: 4px;
+        border-radius: 8px;
+        line-height: 150%;
+        /* padding: 0 0 0 0; */
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    /* header {
+      margin-bottom: 4em;
+      text-align: center;
+    } */
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  
+    .title-header {
+      background-color: transparent;  
+      color: black;
+      border-left: 0px;
+      border-bottom: 10px;
+      margin: 0 .5em 0 .5em;
+      text-align: center;
+    }</style>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+<link href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" rel="stylesheet"/>
+</head>
+<body>
+<style>
+.c {
+    text-align: center;
+}
+
+p {
+    text-align: center;
+}
+
+.bqhead {
+    /* font-family: serif; */
+    font-size: 150%;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+</style>
+<h1 id="sa-arclengths">SA &amp; Arclengths</h1>
+<h2 id="lengths-of-curves">Lengths of Curves</h2>
+<!-- > $$\texttt{ARCLENGTH}$$ -->
+<blockquote>
+<p class="bqhead">
+Arclength
+</p>
+<p><span class="math display">\text{ length of } f(x) \text{ along } a
+\le x \le b</span> <span class="math display"> L = \int_a^b
+\sqrt{(dx)^2+(dy)^2}</span> Factor out <span class="math inline">dx</span> or <span class="math inline">dy</span>
+depending on which axis you’re integrating with respect to.</p>
+</blockquote>
+<p>With respect to <span class="math inline">x</span>:</p>
+<!-- $$ L = \int_a^b \sqrt{1+\Big(\frac{dy}{dx}\Big)^2}dx$$ -->
+<p><span class="math display"> L = \int_a^b
+\sqrt{1+\big(y'\big)^2}dx</span></p>
+<p>With respect to <span class="math inline">y</span>:</p>
+<p><span class="math display"> L = \int_a^b \sqrt{\big(x'\big)^2 +
+1} \space dy</span></p>
+<p>Remember that, when approximating, <strong>arclength is always an
+<em>underestimate</em> approximation</strong>.</p>
+<h2 id="surface-area-of-solids-of-revolution">Surface Area of Solids of
+Revolution</h2>
+<!-- > $$\texttt{SURFACE AREA}$$ -->
+<blockquote>
+<p class="bqhead">
+Surface Area
+</p>
+<p><span class="math display">dSA = 2\pi r \times dL</span> <span class="math display">=2\pi r \sqrt{(dx)^2 + (dy)^2}</span> <span class="math display">SA = \int_a^b 2\pi r\sqrt{(dx)^2 + (dy)^2}</span>
+<span class="math inline">r</span> will either be <span class="math inline">x</span> or <span class="math inline">y</span>.<br/>
+<!-- > $$SA = 2\pi r\int_a^b \sqrt{(dx)^2 + (dy)^2}$$ --></p>
+</blockquote>
+<p>It is always your choice whether to set up the integral in terms of
+<span class="math inline">x</span> or in terms of <span class="math inline">y</span>. (You are not bound to one or the other the
+same way you are with volume).</p>
+<h1 id="hydrostatic-force">Hydrostatic Force</h1>
+<blockquote>
+<p class="bqhead">
+Hydrostatic Force
+</p>
+<p><span class="math display">F=P \times A</span> <span class="math display">P = \rho gh</span></p>
+</blockquote>
+<p>In English:</p>
+<p><span class="math display">\text{Force} =
+\text{Pressure}\times\text{Area}</span> <span class="math display">\text{Pressure}=\text{Density}\times\text{Gravity}\times\text{Depth}</span></p>
+<p>Density will always be given to you.<br/>
+Gravity is <span class="math inline">9.8 \space \text m / \text
+s^2</span> or <span class="math inline">32.2 \space \text {ft} / \text
+s^2</span>.<br/>
+If your units for density is pounds, you don’t have to include gravity
+in your calculations.</p>
+<h1 id="improper-integrals">Improper Integrals</h1>
+<!-- > $$\texttt{IMPROPER INTEGRALS}$$ -->
+<blockquote>
+<p class="bqhead">
+Type I Improper Integrals
+</p>
+<p><strong>TYPE 1:</strong> <strong>Infinity is one of the
+bounds</strong><br/>
+Replace infinity with a limit. <span class="math display">\int_A^\infty
+f(x)dx = \lim_{b\rarr\infty}\int_A^b f(x)dx</span> Then solve for the
+definite integral.<br/>
+The improper integral will converge if the term with <span class="math inline">b</span> goes to zero as <span class="math inline">b\rarr\infty</span>.</p>
+</blockquote>
+<!-- > $$\texttt{IMPROPER INTEGRALS}$$ -->
+<blockquote>
+<p class="bqhead">
+Type II Improper Integrals
+</p>
+<p><strong>TYPE 2: Vertical asymptote between bounds.</strong><br/>
+Split into two integrals. <span class="math display">\int_A^B f(x)dx
+\text{ where } |f(c)| = \infty</span> <span class="math display">=\lim_{b\rarr c} \int_A^b f(x)dx \space + \space
+\lim_{a\rarr c} \int_a^B f(x)dx</span> Then solve for definite integral
+of each.<br/>
+The original improper integral will converge if BOTH converge.</p>
+</blockquote>
+<p>Also if both bounds are infinity, you also split the integral:</p>
+<p><span class="math display">\int_{-\infty}^\infty f(x)dx =
+\lim_{a\rarr - \infty}\int_a^c f(x)dx \space + \space
+\lim_{b\rarr\infty}\int_c^b f(x)dx</span></p>
+<h2 id="p-test">P-Test</h2>
+<p>HAHA! P-TEST! AS IN PEE! GET IT??</p>
+<p>There are different p-tests for Type I vs. Type II integrals.</p>
+<!-- > $$\texttt{P-TEST}$$ -->
+<blockquote>
+<p class="bqhead">
+Type I P-Test
+</p>
+<p><span class="math display">\int_a^\infin \frac 1 {x^p}dx</span> <span class="math display">p &gt; 1 \Rarr \text{CONV}</span> <span class="math display">p \le 1 \Rarr \text{DIV}</span></p>
+</blockquote>
+<blockquote>
+<p class="bqhead">
+Type II P-Test
+</p>
+<p><span class="math display">\int_a^\infin \frac 1 {x^p}dx</span> <span class="math display">p \ge 1 \Rarr \text{DIV}</span> <span class="math display">p &lt; 1 \Rarr \text{CONV}</span></p>
+</blockquote>
+<!-- # Limits
+
+> $$\infty - \infty \ne 0$$ -->
+<h1 id="series">Series</h1>
+<p><span class="math display">\text{Sequence: } a_n</span><br/>
+<span class="math display">\text{Partial sum: }S_N=\sum_{n=i}^N
+a_n</span> <span class="math display">\text{Series: } S_\infty =
+\sum_{n=i}^\infty a_n</span></p>
+<p>A <strong>partial sum</strong> is like the <strong>“running
+total”</strong> of a sequence, while a <strong>series</strong> is like
+the <strong>“complete total”</strong> of a sequence.</p>
+<div style="font-size: 3em; text-align: center;font-weight: bold;">
+BIG QUESTION: DOES THE SERIES CONVERGE OR DIVERGE?
+</div>
+<h2 id="divergence-test">Divergence Test</h2>
+<!-- > $$\texttt{DIVERGENCE TEST}$$ -->
+<blockquote>
+<p class="bqhead">
+DIVERGENCE TEST
+</p>
+<p><span class="math display">\lim_{n\rarr\infty}a_n \ne 0 \Rarr
+S_\infty \text{ DIV}</span> <strong>“If a sequence doesn’t converge to
+zero, its series will always diverge.”</strong></p>
+</blockquote>
+<p>Divergence test tells you whether a series diverges, and nothing
+else.</p>
+<p>Divergence test tells you nothing about whether a series WILL
+converge, only that it MIGHT or that it DEFINITELY WON’T.</p>
+<p><strong>Always use divergence test first</strong>. It’s the easiest
+way to show that a series diverges, and there’s no point in doing the
+other tests if it does.</p>
+<h2 id="gemoetric-series">Gemoetric Series</h2>
+<!-- > $$\texttt{GEOMETRIC SERIES TEST}$$ -->
+<blockquote>
+<p class="bqhead">
+GEOMETRIC SERIES TEST
+</p>
+<p><span class="math display">S_\infty = \sum_{n=i}^\infty a \cdot
+r^n</span> <span class="math display">|r| \ge 1 \Rarr S_\infty \text{
+DIV}</span> <span class="math display">|r| &lt; 1 \Rarr S_\infty =
+\frac{a_i}{1-r}</span> (<span class="math inline">a_i</span> is the
+first term in the series)</p>
+<p><em>You will get an exaxct value if the series converges.</em></p>
+</blockquote>
+<h2 id="telescoping-series">Telescoping Series</h2>
+<!-- > $$\texttt{TELESCOPING SERIES TEST}$$ -->
+<blockquote>
+<p class="bqhead">
+TELESCOPING SERIES TEST
+</p>
+<p>Simplify the partial sum, then take the limit of that to infinity.
+<span class="math display">S_\infty = \lim_{N\rarr\infty}S_N</span>
+<em>You will get an exact value if the series converges.</em></p>
+<p>Look out for <strong>partial fractions</strong> and
+<strong>logarithms</strong>.</p>
+</blockquote>
+<p>To see if something is a telescoping series, you have to just brute
+force <strong>calculate a bunch of terms</strong> and see if they cancel
+out :/</p>
+<p>Look out for partial fractions and logarithms tho: You may have to
+rewrite them before you can see their telescoping behavior.</p>
+<h2 id="finding-the-value-of-a-series">Finding the value of a
+series</h2>
+<p>The Geometric Series Test and the Telescoping Series Test are the
+only ones that give you an exact value if the series converges. (The
+other tests only tell you whether the series converges or diverges.)</p>
+<blockquote>
+<p><strong>If a question asks for you to compute the value of a
+(converging) series, you know it’s either a GEOMETRIC or a TELESCOPING
+series.</strong></p>
+</blockquote>
+<h2 id="integral-test">Integral Test</h2>
+<!-- > $$\text{INTEGRAL TEST}$$ -->
+<blockquote>
+<p class="bqhead">
+INTEGRAL TEST
+</p>
+Rewrite the series as an integral, and find if that converges. <span class="math display">a_n = f(n)</span> <span class="math display">\int_i^\infty f(x)dx \text{ DIV} \Rightarrow
+\sum_{n=i}^\infty a_n \text{ DIV}</span> <span class="math display">\int_i^\infty f(x)dx \text{ CONV} \Rightarrow
+\sum_{n=i}^\infty a_n \text{ CONV}</span>
+<div style="text-align: center; font-weight: bold;">
+“A series matches the convergence/divergence behavior of its
+corresponding integral.”
+</div>
+</blockquote>
+<p><br/></p>
+<p>Technically, there are some conditions, but I think they’ll basically
+always be true for the functions we’re looking at in this class:</p>
+<p><span class="math display">f(x) &gt; 0 \text{ on interval } i \le x
+&lt; \infty</span> <span class="math display">\lim_{x\rarr\infty}f'(x) &lt; 0</span></p>
+<p>In English: <span class="math inline">f(x)</span> must be above the
+<span class="math inline">x</span> axis within the bounds of the
+integral, and <span class="math inline">f(x)</span> must (eventually)
+always be decreasing.</p>
+<h3 id="p-test-1">P-Test</h3>
+<p>From the integral test, we can derive the p-test for series:</p>
+<blockquote>
+<p class="bqhead">
+P-TEST (for series)
+</p>
+<p><span class="math display">S_\infty = \sum_{n=i}^\infty \frac 1
+{n^p}</span> <span class="math display">p &gt; 1 \Rarr S_\infty \text{
+CONV}</span> <span class="math display">p \le 1 \Rarr S_\infty \text{
+DIV}</span></p>
+</blockquote>
+<h2 id="comparison-tests">Comparison Tests</h2>
+<p>You’re asked if a sequence (<span class="math inline">a_n</span>)
+converges/diverges. Pull another sequence out of your butt (<span class="math inline">b_n</span>) to compare it with.</p>
+<blockquote>
+<p class="bqhead">
+DIRECT COMPARISON TEST
+</p>
+<p><span class="math display">S_\infty = \sum_{n=i}^\infty a_n</span>
+<span class="math display">S_\infin &lt; \text{CONV series} \Rarr
+S_\infin \text{ CONV}</span> <span class="math display">S_\infin &gt;
+\text{DIV series} \Rarr S_\infin \text{ DIV}</span>
+<!-- > $$\text{compare with }\sum_{n=i}^\infty b_n $$
+$$a_n < b_n \text{ and } \sum_{n=i}^\infty b_n \text{ CONV} \Rarr S_\infty \text{ CONV}$$
+$$a_n > b_n \text{ and } \sum_{n=i}^\infty b_n \text{ DIV} \Rarr S_\infty \text{ DIV}$$ --></p>
+</blockquote>
+<p>Always do the direct comparison first. If it doesn’t work out
+(e.g. your <span class="math inline">b_n</span> series is less than
+<span class="math inline">a_n</span>’s but converges), then move on to
+the limit comparison test:</p>
+<blockquote>
+<p class="bqhead">
+LIMIT COMPARISON TEST
+</p>
+<p><span class="math display">\lim_{n\rarr\infty} \frac {a_n}{b_n} =
+L</span> <span class="math display">L = \infty \text{ or } 0 \Rarr
+\text{use different } b_n</span> <span class="math display">L \ne \infty
+\text{ nor } 0 \Rarr a_n \text{ \&amp; } b_n \text{ have same
+behavior}</span></p>
+</blockquote>
+<!-- > $$\text{given }\sum_{n=i}^\infty a_n$$
+> $$\text{compare with }\sum_{n=i}^\infty b_n$$ -->
+<h2 id="approximating-values-of-series">Approximating Values of
+Series</h2>
+<blockquote>
+<p class="bqhead">
+Series Approximations
+</p>
+<p><span class="math display">S_\infty - S_N = R_N \le \int_N^\infty
+f(x)dx</span></p>
+</blockquote>
+<p>Also, one of the TAs teaching this lecture wrote this up on the
+board, though I don’t really get it:</p>
+<p><span class="math display">S_N \le \sum_{n=i}^\infty a_n \le S_N +
+\int_N^\infty f(x)dx</span></p>
+</body>
+</html>
